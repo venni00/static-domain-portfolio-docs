@@ -59,6 +59,7 @@ The `sdp deploy` script checks production config and uses `.sdp/wrangler.json`. 
 
 The original deployment template has separate build/deploy jobs, artifact packaging, bootstrap and key initialization. The following example is intentionally simpler; it assumes an existing lockfile, real config, active zones and credentials. It uses one job and only deploys main when explicitly enabled.
 
+{% raw %}
 ```yaml
 name: Build and deploy
 on:
@@ -94,6 +95,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
 ```
+{% endraw %}
 
 This example expects repository-level variables and secret, not the separate production environment. For stricter isolation, move deployment into its own environment-bound job and transfer the tested build artifact. Use environment restrictions if your plan supports them. This is a documented alternative, not a verbatim copy of the original workflow.
 
