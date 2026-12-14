@@ -1,0 +1,24 @@
+enabled: true
+mode: protected_alias
+domain: example.com
+display:
+  portfolio: true
+  parking: true
+  label: Reveal contact email
+  copy_button: true
+  mailto: true
+captcha:
+  mode: managed
+  widgets:
+  - site_key: REPLACE_WITH_SITE_KEY
+    secret: TURNSTILE_SECRET
+    hosts:
+    - portfolio.example.com
+    - alpha.example
+    - beta.example
+    - gamma.example
+alias:
+  expires_in_days: 30
+rate_limiting:
+  namespace_id: '1001'
+  max_per_ip_minute: 2

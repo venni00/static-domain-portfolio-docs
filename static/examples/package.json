@@ -1,0 +1,19 @@
+{
+  "name": "my-domain-portfolio",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "sdp build",
+    "validate": "sdp validate",
+    "preview": "sdp preview",
+    "themes": "sdp gallery",
+    "test": "sdp test",
+    "deploy": "sdp deploy"
+  },
+  "dependencies": {
+    "static-domain-portfolio-core": "git+https://github.com/venni00/static-domain-portfolio-core.git#v1.0.0",
+    "static-domain-portfolio-themes": "git+https://github.com/venni00/static-domain-portfolio-themes.git#v1.0.0"
+  },
+  "devDependencies": { "wrangler": "^4.50.0" }
+}

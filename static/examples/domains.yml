@@ -1,0 +1,14 @@
+- name: alpha.example
+  theme: blueprint
+  tags: [Infrastructure, Networking]
+  tagline: A name for internet infrastructure.
+  description: An example domain for demonstration.
+  asking_price: 2500
+  currency: CHF
+- name: beta.example
+  theme: terminal
+  tags: [Developer Tools, Open Source]
+  description: An example developer-oriented domain.
+- name: gamma.example
+  status: reserved
+  tags: [Brandable]

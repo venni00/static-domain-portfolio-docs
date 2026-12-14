@@ -1,0 +1,51 @@
+name: Build and publish documentation
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate source
+        run: python3 scripts/check-content.py
+      - name: Install pinned theme and Zola; build
+        env:
+          DOCS_BASE_URL: ${{ vars.DOCS_BASE_URL || 'https://venni00.github.io/static-domain-portfolio-docs/' }}
+        run: bash scripts/build.sh
+      - name: Verify generated site
+        run: python3 scripts/check-content.py --built
+      - uses: actions/upload-artifact@v4
+        with:
+          name: documentation-site
+          path: public/
+          retention-days: 7
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DOCS_DEPLOY == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public/
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DOCS_DEPLOY == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish documentation
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,25 @@
+base_url = "https://venni00.github.io/static-domain-portfolio-docs/"
+title = "Static Domain Portfolio"
+description = "Technical documentation for SDP: architecture, configuration, deployment, themes and operations."
+default_language = "en"
+theme = "tanuki"
+compile_sass = true
+build_search_index = true
+generate_feeds = false
+
+[markdown]
+insert_anchor_links = "left"
+
+[markdown.highlighting]
+theme = "catppuccin-mocha"
+style = "class"
+data_attr_position = "both"
+
+[extra]
+mode = "docs"
+github = "https://github.com/venni00/static-domain-portfolio-core"
+edit_url = "https://github.com/venni00/static-domain-portfolio-docs/edit/main/content"
+show_theme_toggle = true
+
+[extra.docs]
+versioned = false
